@@ -17,6 +17,7 @@ module.exports = function registerTests(create) {
       [String.raw`\crefrange{e:#1}{e:#2}`, ['e:#1', 'e:#2']],
       [String.raw`\newlabel{e:#1}{{1}{2}}`, ['e:#1']],
       [String.raw`\label{plain_underscore:1}`, ['plain_underscore:1']],
+      [String.raw`\label{plain label}`, ['plain label']],
       [String.raw`\ref{ e:#1 }`, ['e:#1']],
     ]) {
       const tree = parser.parse(source);
@@ -39,13 +40,12 @@ module.exports = function registerTests(create) {
     }
   });
 
-  test('does not merge label fragments across whitespace or invalid hashes', t => {
+  test('keeps separated placeholders and invalid hashes out of labels', t => {
     const parser = create();
     t.after(() => parser.delete?.());
     for (const source of [
       String.raw`\label{prefix #1}`,
       String.raw`\label{#1 suffix}`,
-      String.raw`\label{plain label}`,
       '\\label{prefix% comment\n#1}',
       String.raw`\label{prefix#suffix}`,
       String.raw`\label{prefix#}`,

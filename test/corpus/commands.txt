@@ -355,6 +355,63 @@ Label definition, with path separators and colons.
 	  (label))))
 
 ================================================================================
+Label definition, with inner spaces.
+================================================================================
+
+\label{eq: energy}
+\label{ my	label }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (label_definition
+    (curly_group_label
+	  (label)))
+  (label_definition
+    (curly_group_label
+	  (label))))
+
+================================================================================
+Reference list, with inner spaces.
+================================================================================
+
+\cref{a b, c,d e }
+\ref{eq: energy}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (label_reference
+    (curly_group_label_list
+	  (label)
+	  (label)
+	  (label)))
+  (label_reference
+    (curly_group_label_list
+	  (label))))
+
+================================================================================
+Label definition and reference preserve adjacent placeholders
+================================================================================
+
+\label{eq:#1-tail}
+\ref{eq:#1,sec:#2-tail}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (label_definition
+    (curly_group_label
+      (label
+        (placeholder))))
+  (label_reference
+    (curly_group_label_list
+      (label
+        (placeholder))
+      (label
+        (placeholder)))))
+
+================================================================================
 Reference(s).
 ================================================================================
 
