@@ -5,7 +5,8 @@ const sepBy1 = (rule, sep) => seq(rule, repeat(seq(sep, rule)));
 
 const sepBy = (rule, sep) => optional(sepBy1(rule, sep));
 
-const labelFragment = /[^\\\[\]\{\}\$\(\)=&%\s\^\#\~,]+/;
+const labelFragment =
+  /[^\\\[\]\{\}\$\(\)=&%\s\^\#\~,]+(?:[ \t]+[^\\\[\]\{\}\$\(\)=&%\s\^\#\~,]+)*/;
 const placeholderPattern = /#+\d/;
 
 const specialEnvironment = ({ rule, name, content, options }) => {
